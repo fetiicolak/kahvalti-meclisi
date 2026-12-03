@@ -2,6 +2,10 @@
 
 Ankara'daki altı kahvaltı adayı arasında eğlenceli ve çok seçimli oylama sitesi.
 
+Canlı site: <https://fetiicolak.github.io/kahvalti-meclisi/>
+
+Oylar, sitedeki çoklu seçimin ardından yayınlanmış Google Form'a önceden doldurulmuş olarak aktarılır.
+
 ## Yerelde çalıştırma
 
 Proje build gerektirmeyen statik HTML/CSS/JS kullanır. Kök dizini herhangi bir statik sunucuyla açın:

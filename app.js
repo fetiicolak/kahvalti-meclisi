@@ -152,9 +152,8 @@ const venues = [
 ];
 
 const GOOGLE_FORM = {
-  viewUrl: "",
-  nameEntry: "",
-  choicesEntry: ""
+  viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSekh1D2oBa4PhCTVOcz4IfFov-sMLtyV_e8rG2rkoGOmIPGvQ/viewform",
+  choicesEntry: "entry.493081753"
 };
 
 const state = { screen: "home", venueIndex: 0, selected: new Set(JSON.parse(localStorage.getItem("kahvaltiVotes") || "[]")), sound: true, filter: "all" };
@@ -301,8 +300,6 @@ function openForm() {
   }
   const url = new URL(GOOGLE_FORM.viewUrl);
   url.searchParams.set("usp", "pp_url");
-  const voter = app.querySelector("#voterName").value.trim();
-  if (voter && GOOGLE_FORM.nameEntry) url.searchParams.set(GOOGLE_FORM.nameEntry, voter);
   choices.forEach(choice => url.searchParams.append(GOOGLE_FORM.choicesEntry, choice));
   window.open(url.toString(), "_blank", "noopener");
 }
