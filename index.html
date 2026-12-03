@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f34a2f" />
+  <meta name="description" content="Ankara kahvaltı adaylarını incele, favorilerini seç ve oyunu gönder." />
+  <title>Kahvaltı Meclisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="brand" type="button" data-go="home" aria-label="Başlangıca dön">
+      <span class="brand-mark">☀</span>
+      <span>Kahvaltı Meclisi</span>
+    </button>
+    <div class="top-actions">
+      <span class="vote-pill" id="voteCount">0 aday seçildi</span>
+      <button class="icon-button" id="soundToggle" type="button" aria-label="Ses efektlerini aç veya kapat">🔊</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <template id="homeTemplate">
+    <section class="screen hero-screen" data-screen="home">
+      <div class="hero-copy">
+        <p class="eyebrow">ANKARA · 6 ADAY · 1 MASA</p>
+        <h1>Kahvaltı seçmeye<br><em>hazır mısınız?</em></h1>
+        <p class="hero-lede">Demokrasi bazen sandıkta, bazen de bal-kaymak tabağında yaşanır. Altı adayı tanı, gönlünden geçenleri işaretle.</p>
+        <div class="hero-buttons">
+          <button class="primary-button" type="button" data-start>Adayları salona al</button>
+          <button class="text-button" type="button" data-go="compare">Direkt kıyaslamaya geç</button>
+        </div>
+        <p class="microcopy">Yaklaşık 3 dakika · Birden fazla seçim serbest · Aç gelmek yasak değil ama riskli</p>
+      </div>
+      <figure class="hero-art">
+        <img src="dist/assets/kahvalti-secimi-hero.png" alt="Çay, simit, yumurta, zeytin, peynir ve bal karakterlerinin neşeli kahvaltı seçimi" />
+        <figcaption>Temsili görüntü. Zeytinler kulis yapıyor olabilir.</figcaption>
+      </figure>
+      <div class="ticker" aria-hidden="true">
+        <div>ÇAYLAR SICAK • OYLAR SERBEST • MENEMEN SOĞANSIZ MI? BU BAŞKA BİR REFERANDUM • </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="venueTemplate">
+    <section class="screen venue-screen" data-screen="venue">
+      <div class="progress-wrap">
+        <div class="progress-copy"><span id="venueStep"></span><span id="venueProgressText"></span></div>
+        <div class="progress-track"><span id="venueProgressBar"></span></div>
+      </div>
+      <article class="venue-layout">
+        <div class="venue-main">
+          <p class="eyebrow" id="venueDistrict"></p>
+          <h2 id="venueName"></h2>
+          <p class="venue-tagline" id="venueTagline"></p>
+          <div class="score-row">
+            <div class="score-badge"><strong id="venueRating"></strong><span>Google</span></div>
+            <div class="review-count"><strong id="venueReviews"></strong><span>yorum</span></div>
+            <div class="verdict" id="venueVerdict"></div>
+          </div>
+          <div class="info-grid">
+            <section class="info-card price-card">
+              <span class="card-icon">₺</span>
+              <div><small>FİYAT RADARI</small><h3 id="venuePrice"></h3><p id="venuePriceNote"></p></div>
+            </section>
+            <section class="info-card">
+              <span class="card-icon">🚇</span>
+              <div><small>TOPLU TAŞIMA</small><h3 id="venueTransitTitle"></h3><p id="venueTransit"></p></div>
+            </section>
+            <section class="info-card">
+              <span class="card-icon">📍</span>
+              <div><small>KONUM</small><h3 id="venueArea"></h3><p id="venueAddress"></p></div>
+            </section>
+            <section class="info-card vibe-card">
+              <span class="card-icon">✦</span>
+              <div><small>MASA MUHABİRİ</small><h3 id="venueVibeTitle"></h3><p id="venueVibe"></p></div>
+            </section>
+          </div>
+          <div class="source-line"><span id="venueChecked"></span><span>•</span><a id="venueSource" target="_blank" rel="noreferrer">Kaynağı aç</a><span>•</span><a id="venueMap" target="_blank" rel="noreferrer">Haritada aç</a></div>
+        </div>
+        <aside class="ballot-card">
+          <div class="ballot-stamp" id="ballotStamp">ADAY</div>
+          <span class="ballot-emoji" id="venueEmoji"></span>
+          <p id="venueOneLiner"></p>
+          <button class="select-button" id="venueSelect" type="button"></button>
+          <p class="ballot-note">Fikrin değişirse tekrar bas. Kahvaltı polisi gelmez.</p>
+        </aside>
+      </article>
+      <nav class="screen-nav" aria-label="Mekânlar arası gezinme">
+        <button class="nav-button" id="prevVenue" type="button">Önceki</button>
+        <button class="nav-button nav-next" id="nextVenue" type="button">Sonraki aday</button>
+      </nav>
+    </section>
+  </template>
+
+  <template id="compareTemplate">
+    <section class="screen compare-screen" data-screen="compare">
+      <div class="compare-heading">
+        <div><p class="eyebrow">BÜYÜK FİNAL</p><h2>Bütün adaylar<br><em>aynı masada.</em></h2></div>
+        <p>Kalbin, cüzdanın ve aktarma sayın arasında diplomatik denge kur. İstediğin kadar mekân seçebilirsin.</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="Mekân filtreleri">
+        <button class="chip active" type="button" data-filter="all">Hepsi</button>
+        <button class="chip" type="button" data-filter="rating">Puanı 4,6+</button>
+        <button class="chip" type="button" data-filter="metro">Raylı sisteme yakın</button>
+        <button class="chip" type="button" data-filter="view">Manzara / atmosfer</button>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+      <section class="final-ballot" id="finalBallot">
+        <div>
+          <p class="eyebrow">OY PUSULAN</p>
+          <h3 id="selectionHeadline">Henüz kimseyi seçmedin.</h3>
+          <p id="selectionNames">Aday kartlarındaki kutulara dokun; çoklu seçim serbest.</p>
+        </div>
+        <div class="submit-block">
+          <label for="voterName">İsmin (formda hazır gelsin)</label>
+          <input id="voterName" type="text" placeholder="Örn. Feti" autocomplete="name" />
+          <button class="primary-button submit-button" id="submitVote" type="button" disabled>Google Form’a aktar</button>
+          <button class="share-button" id="copyVote" type="button">Seçimimi kopyala</button>
+          <p class="form-note">Buton, seçimlerini Google Form’da hazır doldurur. Son “Gönder” dokunuşu sende.</p>
+        </div>
+      </section>
+      <p class="data-note">Veriler 4 Aralık 2026’da açık web kaynaklarından kontrol edildi. Fiyatlar değişebilir; özellikle hafta sonu gitmeden önce işletmeyi aramak en güvenlisi. “Genel fiyat” serpme fiyatı değildir.</p>
+    </section>
+  </template>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
