@@ -27,6 +27,7 @@ const venues = [
   {
     id: "agah",
     name: "Agah Cafe & Gözleme",
+    formValue: "Agah Cafe & Gözleme Unlu Mamüller Yöresel Ürünler",
     emoji: "🫓",
     district: "BAHÇELİEVLER · ÇANKAYA",
     area: "Bahçelievler",
@@ -292,7 +293,7 @@ function renderCompare() {
 }
 
 function openForm() {
-  const choices = venues.filter(v => state.selected.has(v.id)).map(v => v.name);
+  const choices = venues.filter(v => state.selected.has(v.id)).map(v => v.formValue || v.name);
   if (!choices.length) return;
   if (!GOOGLE_FORM.viewUrl) {
     showToast("Google Form bağlantısı yayınlamadan önce eklenecek");
