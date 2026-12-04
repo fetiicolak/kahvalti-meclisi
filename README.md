@@ -1,6 +1,6 @@
 # Kahvaltı Meclisi
 
-Ankara'daki altı kahvaltı adayı arasında eğlenceli ve çok seçimli oylama sitesi.
+Ankara'daki sekiz kahvaltı adayı arasında eğlenceli ve çok seçimli oylama sitesi.
 
 Canlı site: <https://fetiicolak.github.io/kahvalti-meclisi/>
 
